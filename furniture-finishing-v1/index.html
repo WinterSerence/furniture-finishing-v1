@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="木家具表面涂饰工艺推荐系统 V1.0 - 专业的木家具涂饰工艺选择辅助工具">
+    <meta name="keywords" content="木家具,涂饰工艺,木蜡油,水性漆,PU漆,推荐系统">
+    <meta name="author" content="木家具表面涂饰工艺推荐系统">
+    <title>木家具表面涂饰工艺推荐系统 V1.0</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- ============================================
+         头部导航
+         ============================================ -->
+    <header class="header">
+        <div class="container">
+            <div class="header-inner">
+                <!-- Logo -->
+                <div class="logo">
+                    <div class="logo-icon">🌲</div>
+                    <div class="logo-text">
+                        木家具涂饰工艺推荐
+                        <span class="logo-version">V1.0</span>
+                    </div>
+                </div>
+
+                <!-- 导航菜单 -->
+                <nav class="nav">
+                    <button class="nav-item active" data-page="home">首页</button>
+                    <button class="nav-item" data-page="input">参数输入</button>
+                    <button class="nav-item" data-page="result">推荐结果</button>
+                    <button class="nav-item" data-page="compare">工艺对比</button>
+                    <button class="nav-item" data-page="knowledge">知识库</button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================
+         主内容区域
+         ============================================ -->
+    <main class="main-content">
+
+        <!-- ========== 首页 ========== -->
+        <div id="homePage" class="page active">
+            <!-- 主视觉区域 -->
+            <section class="home-hero">
+                <div class="container">
+                    <div class="home-hero-content">
+                        <h1 class="home-title">木家具表面涂饰工艺推荐系统</h1>
+                        <p class="home-subtitle">
+                            基于木材特性、使用场景、环保要求等多维度参数，智能推荐最适合的表面涂饰工艺方案，
+                            助您打造完美的木家具作品
+                        </p>
+                        <button class="home-cta">
+                            开始使用 →
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 功能特点 -->
+            <section class="features">
+                <div class="container">
+                    <h2 class="section-title">系统特点</h2>
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon">🎯</div>
+                            <h3 class="feature-title">智能推荐</h3>
+                            <p class="feature-desc">基于规则评分机制，综合分析多维度参数，智能推荐最优涂饰工艺方案</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">📊</div>
+                            <h3 class="feature-title">性能分析</h3>
+                            <p class="feature-desc">详细展示各工艺的耐磨性、耐水性、修复便利性等性能指标，便于科学决策</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">⚖️</div>
+                            <h3 class="feature-title">工艺对比</h3>
+                            <p class="feature-desc">支持多种工艺横向对比，清晰展示各项参数差异，快速找到最佳选择</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">📚</div>
+                            <h3 class="feature-title">知识库</h3>
+                            <p class="feature-desc">丰富的涂饰工艺知识、木材特性说明、施工注意事项等内容，助您成为专家</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 工艺展示 -->
+            <section class="process-showcase">
+                <div class="container">
+                    <h2 class="section-title">工艺概览</h2>
+                    <div class="process-grid">
+                        <!-- 由JavaScript动态渲染 -->
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ========== 参数输入页 ========== -->
+        <div id="inputPage" class="page">
+            <div class="container input-page">
+                <div class="input-header">
+                    <h2>参数输入</h2>
+                    <p>请根据您的实际需求填写以下参数，系统将为您推荐最合适的涂饰工艺</p>
+                </div>
+
+                <form id="inputForm" class="input-form">
+                    <div class="form-grid">
+                        <!-- 木材种类 -->
+                        <div class="form-group">
+                            <label class="form-label">
+                                木材种类 <span class="required">*</span>
+                                <span class="form-hint">选择家具所用木材类型</span>
+                            </label>
+                            <select id="woodSelect" class="form-select" required>
+                                <option value="">请选择木材种类</option>
+                                <option value="oak">橡木</option>
+                                <option value="walnut">胡桃木</option>
+                                <option value="beech">榉木</option>
+                                <option value="pine">松木</option>
+                                <option value="birch">桦木</option>
+                                <option value="cherry">樱桃木</option>
+                                <option value="teak">柚木</option>
+                            </select>
+                        </div>
+
+                        <!-- 家具类型 -->
+                        <div class="form-group">
+                            <label class="form-label">
+                                家具类型 <span class="required">*</span>
+                                <span class="form-hint">选择家具类型</span>
+                            </label>
+                            <select id="furnitureSelect" class="form-select" required>
+                                <option value="">请选择家具类型</option>
+                                <option value="diningTable">餐桌</option>
+                                <option value="desk">书桌</option>
+                                <option value="bookshelf">书柜</option>
+                                <option value="wardrobe">衣柜</option>
+                                <option value="bed">床</option>
+                                <option value="chair">椅子</option>
+                                <option value="teaTable">茶几</option>
+                            </select>
+                        </div>
+
+                        <!-- 使用场景 -->
+                        <div class="form-group">
+                            <label class="form-label">
+                                使用场景 <span class="required">*</span>
+                                <span class="form-hint">家具将放置的空间</span>
+                            </label>
+                            <select id="sceneSelect" class="form-select" required>
+                                <option value="">请选择使用场景</option>
+                                <option value="livingRoom">客厅</option>
+                                <option value="bedroom">卧室</option>
+                                <option value="diningRoom">餐厅</option>
+                                <option value="childrenRoom">儿童房</option>
+                                <option value="office">办公室</option>
+                                <option value="study">书房</option>
+                            </select>
+                        </div>
+
+                        <!-- 使用强度 -->
+                        <div class="form-group">
+                            <label class="form-label">
+                                使用强度 <span class="required">*</span>
+                                <span class="form-hint">家具的使用频率和磨损程度</span>
+                            </label>
+                            <div class="radio-group">
+                                <div class="radio-item">
+                                    <input type="radio" name="intensity" id="intensityLow" value="low" required>
+                                    <label class="radio-label" for="intensityLow">低</label>
+                                </div>
+                                <div class="radio-item">
+                                    <input type="radio" name="intensity" id="intensityMedium" value="medium">
+                                    <label class="radio-label" for="intensityMedium">中</label>
+                                </div>
+                                <div class="radio-item">
+                                    <input type="radio" name="intensity" id="intensityHigh" value="high">
+                                    <label class="radio-label" for="intensityHigh">高</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 环境湿度 -->
+                        <div class="form-group">
+                            <label class="form-label">
+                                环境湿度 <span class="required">*</span>
+                                <span class="form-hint">放置环境的湿度条件</span>
+                            </label>
+                            <div class="radio-group">
+                                <div class="radio-item">
+                                    <input type="radio" name="humidity" id="humidityDry" value="dry" required>
+                                    <label class="radio-label" for="humidityDry">干燥</label>
+                                </div>
+                                <div class="radio-item">
+                                    <input type="radio" name="humidity" id="humidityNormal" value="normal">
+                                    <label class="radio-label" for="humidityNormal">一般</label>
+                                </div>
+                                <div class="radio-item">
+                                    <input type="radio" name="humidity" id="humidityHumid" value="humid">
+                                    <label class="radio-label" for="humidityHumid">潮湿</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 外观偏好 -->
+                        <div class="form-group">
+                            <label class="form-label">
+                                外观偏好 <span class="required">*</span>
+                                <span class="form-hint">期望的表面质感效果</span>
+                            </label>
+                            <div class="radio-group">
+                                <div class="radio-item">
+                                    <input type="radio" name="appearance" id="appearanceOpen" value="open" required>
+                                    <label class="radio-label" for="appearanceOpen">开放纹理</label>
+                                </div>
+                                <div class="radio-item">
+                                    <input type="radio" name="appearance" id="appearanceClosed" value="closed">
+                                    <label class="radio-label" for="appearanceClosed">封闭平整</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 光泽要求 -->
+                        <div class="form-group">
+                            <label class="form-label">
+                                光泽要求 <span class="required">*</span>
+                                <span class="form-hint">期望的表面光泽度</span>
+                            </label>
+                            <div class="radio-group">
+                                <div class="radio-item">
+                                    <input type="radio" name="gloss" id="glossMatte" value="matte" required>
+                                    <label class="radio-label" for="glossMatte">哑光</label>
+                                </div>
+                                <div class="radio-item">
+                                    <input type="radio" name="gloss" id="glossSemiMatte" value="semiMatte">
+                                    <label class="radio-label" for="glossSemiMatte">半哑</label>
+                                </div>
+                                <div class="radio-item">
+                                    <input type="radio" name="gloss" id="glossGlossy" value="glossy">
+                                    <label class="radio-label" for="glossGlossy">亮光</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 颜色需求 -->
+                        <div class="form-group">
+                            <label class="form-label">
+                                颜色需求 <span class="required">*</span>
+                                <span class="form-hint">期望的颜色效果</span>
+                            </label>
+                            <div class="radio-group">
+                                <div class="radio-item">
+                                    <input type="radio" name="color" id="colorNatural" value="natural" required>
+                                    <label class="radio-label" for="colorNatural">保留原木色</label>
+                                </div>
+                                <div class="radio-item">
+                                    <input type="radio" name="color" id="colorLight" value="light">
+                                    <label class="radio-label" for="colorLight">轻微着色</label>
+                                </div>
+                                <div class="radio-item">
+                                    <input type="radio" name="color" id="colorDeep" value="deep">
+                                    <label class="radio-label" for="colorDeep">深色改色</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 环保要求 -->
+                        <div class="form-group">
+                            <label class="form-label">
+                                环保要求 <span class="required">*</span>
+                                <span class="form-hint">对环保性能的要求程度</span>
+                            </label>
+                            <div class="radio-group">
+                                <div class="radio-item">
+                                    <input type="radio" name="eco" id="ecoLow" value="low" required>
+                                    <label class="radio-label" for="ecoLow">低</label>
+                                </div>
+                                <div class="radio-item">
+                                    <input type="radio" name="eco" id="ecoMedium" value="medium">
+                                    <label class="radio-label" for="ecoMedium">中</label>
+                                </div>
+                                <div class="radio-item">
+                                    <input type="radio" name="eco" id="ecoHigh" value="high">
+                                    <label class="radio-label" for="ecoHigh">高</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 预算等级 -->
+                        <div class="form-group">
+                            <label class="form-label">
+                                预算等级 <span class="required">*</span>
+                                <span class="form-hint">涂装工艺的预算范围</span>
+                            </label>
+                            <div class="radio-group">
+                                <div class="radio-item">
+                                    <input type="radio" name="budget" id="budgetEconomy" value="economy" required>
+                                    <label class="radio-label" for="budgetEconomy">经济型</label>
+                                </div>
+                                <div class="radio-item">
+                                    <input type="radio" name="budget" id="budgetStandard" value="standard">
+                                    <label class="radio-label" for="budgetStandard">标准型</label>
+                                </div>
+                                <div class="radio-item">
+                                    <input type="radio" name="budget" id="budgetPremium" value="premium">
+                                    <label class="radio-label" for="budgetPremium">高配型</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 施工方式 -->
+                        <div class="form-group">
+                            <label class="form-label">
+                                施工方式 <span class="required">*</span>
+                                <span class="form-hint">期望的施工方式</span>
+                            </label>
+                            <div class="radio-group">
+                                <div class="radio-item">
+                                    <input type="radio" name="method" id="methodManual" value="manual" required>
+                                    <label class="radio-label" for="methodManual">手工涂装</label>
+                                </div>
+                                <div class="radio-item">
+                                    <input type="radio" name="method" id="methodFactory" value="factory">
+                                    <label class="radio-label" for="methodFactory">工厂喷涂</label>
+                                </div>
+                                <div class="radio-item">
+                                    <input type="radio" name="method" id="methodAny" value="any">
+                                    <label class="radio-label" for="methodAny">不限</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 操作按钮 -->
+                    <div class="form-actions">
+                        <button type="button" id="resetBtn" class="btn btn-secondary">重置</button>
+                        <button type="submit" class="btn btn-primary">开始推荐 →</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- ========== 推荐结果页 ========== -->
+        <div id="resultPage" class="page">
+            <div class="container result-page">
+                <div class="result-header">
+                    <h2>推荐结果</h2>
+                    <p>根据您的参数设置，系统为您推荐以下涂饰工艺方案</p>
+                </div>
+
+                <div id="resultContent">
+                    <!-- 由JavaScript动态渲染 -->
+                </div>
+
+                <!-- 操作按钮 -->
+                <div class="result-actions">
+                    <button id="backToInputBtn" class="btn btn-secondary">← 返回修改参数</button>
+                    <button id="restartBtn" class="btn btn-outline">重新推荐</button>
+                    <button id="printBtn" class="btn btn-primary">🖨️ 打印/导出结果</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== 工艺对比页 ========== -->
+        <div id="comparePage" class="page">
+            <div class="container compare-page">
+                <div class="compare-header">
+                    <h2>工艺对比</h2>
+                    <p>选择不同工艺进行横向对比，帮助您做出最佳选择</p>
+                </div>
+
+                <!-- 工艺选择器 -->
+                <div class="compare-selector">
+                    <div class="compare-selector-title">选择要对比的工艺（最多3种）</div>
+                    <div class="compare-selector-grid">
+                        <div class="compare-select-group">
+                            <label>工艺 A</label>
+                            <select class="form-select compare-select" id="compareSelect1">
+                                <option value="waxOil">木蜡油工艺</option>
+                                <option value="waterBasedClear">水性清漆工艺</option>
+                                <option value="waterBasedColor">水性色漆工艺</option>
+                                <option value="puClear">PU清漆工艺</option>
+                                <option value="puColor">PU色漆工艺</option>
+                                <option value="ncLacquer">NC硝基漆工艺</option>
+                                <option value="uvCoating">UV涂饰工艺</option>
+                                <option value="openFinish">开放漆工艺</option>
+                                <option value="closedFinish">封闭漆工艺</option>
+                            </select>
+                        </div>
+                        <div class="compare-select-group">
+                            <label>工艺 B</label>
+                            <select class="form-select compare-select" id="compareSelect2">
+                                <option value="waxOil">木蜡油工艺</option>
+                                <option value="waterBasedClear" selected>水性清漆工艺</option>
+                                <option value="waterBasedColor">水性色漆工艺</option>
+                                <option value="puClear">PU清漆工艺</option>
+                                <option value="puColor">PU色漆工艺</option>
+                                <option value="ncLacquer">NC硝基漆工艺</option>
+                                <option value="uvCoating">UV涂饰工艺</option>
+                                <option value="openFinish">开放漆工艺</option>
+                                <option value="closedFinish">封闭漆工艺</option>
+                            </select>
+                        </div>
+                        <div class="compare-select-group">
+                            <label>工艺 C</label>
+                            <select class="form-select compare-select" id="compareSelect3">
+                                <option value="waxOil">木蜡油工艺</option>
+                                <option value="waterBasedClear">水性清漆工艺</option>
+                                <option value="waterBasedColor">水性色漆工艺</option>
+                                <option value="puClear" selected>PU清漆工艺</option>
+                                <option value="puColor">PU色漆工艺</option>
+                                <option value="ncLacquer">NC硝基漆工艺</option>
+                                <option value="uvCoating">UV涂饰工艺</option>
+                                <option value="openFinish">开放漆工艺</option>
+                                <option value="closedFinish">封闭漆工艺</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 对比表格 -->
+                <div class="compare-table-wrapper">
+                    <div id="compareTableContainer">
+                        <!-- 由JavaScript动态渲染 -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== 知识库页 ========== -->
+        <div id="knowledgePage" class="page">
+            <div class="container knowledge-page">
+                <div class="knowledge-header">
+                    <h2>知识库</h2>
+                    <p>了解木家具涂饰工艺的专业知识，成为涂装专家</p>
+                </div>
+
+                <!-- 知识分类标签 -->
+                <div class="knowledge-tabs">
+                    <button class="knowledge-tab active" data-article="processIntro">工艺简介</button>
+                    <button class="knowledge-tab" data-article="woodCharacteristics">木材特性</button>
+                    <button class="knowledge-tab" data-article="openVsClosed">开放漆与封闭漆</button>
+                    <button class="knowledge-tab" data-article="defectsAndNotes">缺陷与注意事项</button>
+                </div>
+
+                <!-- 知识内容 -->
+                <div class="knowledge-content">
+                    <!-- 工艺简介 -->
+                    <article id="article-processIntro" class="knowledge-article active">
+                        <h3>各类涂饰工艺简介</h3>
+                        <h4>木蜡油工艺</h4>
+                        <p>木蜡油是一种由天然植物油（如亚麻籽油、向日葵油等）和植物蜡（如巴西棕榈蜡、蜂蜡等）混合而成的环保涂料。它能渗透到木材内部，形成透气的保护膜，既保护木材又保留天然质感。木蜡油施工简单，适合DIY，但需要定期保养。</p>
+
+                        <h4>水性漆工艺</h4>
+                        <p>水性漆以水为稀释剂，环保性能优异，低VOC排放。水性清漆能保留木材纹理，水性色漆可实现丰富的色彩效果。水性漆干燥快，施工方便，是目前家庭装修的主流选择。</p>
+
+                        <h4>PU漆工艺</h4>
+                        <p>PU漆（聚氨酯漆）是目前家具行业应用最广泛的涂料之一。漆膜硬度高，耐磨耐热，光泽度选择丰富。PU漆的缺点是含有有机溶剂，环保性能较低，施工需要良好通风。</p>
+
+                        <h4>NC漆工艺</h4>
+                        <p>NC漆（硝基漆）是传统经典涂料，干燥极快，施工方便。漆膜具有独特的温润质感，便于修复翻新。NC漆是美式家具和复古风格家具的常用工艺。</p>
+
+                        <h4>UV漆工艺</h4>
+                        <p>UV漆采用紫外光固化技术，是目前工业化生产中最高效的涂装方式。漆膜硬度极高，耐磨耐刮，固化时间仅需数秒。UV漆只能工厂施工，不支持现场作业。</p>
+
+                        <h4>开放漆工艺</h4>
+                        <p>开放漆是一种保留木材天然纹理的特殊涂装效果，漆膜不填平木孔，呈现自然的凹凸质感。适合纹理优美的实木，营造质朴自然的空间氛围。</p>
+
+                        <h4>封闭漆工艺</h4>
+                        <p>封闭漆是将木材表面完全填平的涂装效果，形成光滑平整的漆膜。表面易于清洁，防护性能好，适合各种风格的家具和多种使用场景。</p>
+                    </article>
+
+                    <!-- 木材特性 -->
+                    <article id="article-woodCharacteristics" class="knowledge-article">
+                        <h3>常见木材特性</h3>
+                        <h4>橡木</h4>
+                        <p>橡木纹理粗犷美观，质地坚硬，耐磨性好。适合开放漆效果，展现天然纹理之美。橡木餐桌、书桌等家具经久耐用。橡木分为红橡和白橡两种，各有特色。</p>
+
+                        <h4>胡桃木</h4>
+                        <p>胡桃木纹理优雅，色泽温润，稳定性好。是高档家具的首选材料。胡桃木家具适合简约、轻奢风格。随着时间的推移，胡桃木颜色会逐渐加深，更显韵味。</p>
+
+                        <h4>榉木</h4>
+                        <p>榉木纹理均匀，材质坚硬，性价比高。适合多种涂饰工艺，是中档家具的常见选择。榉木无明显气味，适合制作各种家具类型。</p>
+
+                        <h4>松木</h4>
+                        <p>松木纹理清晰自然，质地较软，易加工。价格实惠，适合儿童家具和经济型家具。需注意树脂处理，否则可能影响涂装效果。松木具有独特的松香味道。</p>
+
+                        <h4>桦木</h4>
+                        <p>桦木纹理细腻均匀，材质中等，表面光滑。适合封闭漆工艺，是板式家具的常用面材。桦木颜色较浅，容易进行各种着色处理。</p>
+
+                        <h4>樱桃木</h4>
+                        <p>樱桃木纹理细腻优美，色泽温暖，随时间推移会逐渐变深。具有高贵典雅的气质，适合高档家具。樱桃木的氧化变色特性使其越用越有味道。</p>
+
+                        <h4>柚木</h4>
+                        <p>柚木含天然油脂，耐水耐腐蚀，稳定性极佳。适合户外家具和浴室家具，是高端耐候家具的首选。柚木几乎不需要额外的涂装保护，但也接受木蜡油处理。</p>
+                    </article>
+
+                    <!-- 开放漆与封闭漆 -->
+                    <article id="article-openVsClosed" class="knowledge-article">
+                        <h3>开放漆与封闭漆区别</h3>
+                        <h4>开放漆</h4>
+                        <p><strong>特点：</strong>保留木材天然纹理和木孔，呈现自然的凹凸质感。</p>
+                        <p><strong>效果：</strong>质朴自然，触感温润，能看到真实的木材纹理。</p>
+                        <p><strong>适用：</strong>纹理优美的实木，如橡木、胡桃木、樱桃木。</p>
+                        <p><strong>风格：</strong>北欧风、美式乡村风、原木风。</p>
+
+                        <h4>封闭漆</h4>
+                        <p><strong>特点：</strong>完全填平木孔，形成光滑平整的漆膜。</p>
+                        <p><strong>效果：</strong>平整光滑，易于清洁，现代感强。</p>
+                        <p><strong>适用：</strong>各种木材，特别适合纹理细密的木材。</p>
+                        <p><strong>风格：</strong>现代简约风、轻奢风、新中式。</p>
+
+                        <h4>如何选择</h4>
+                        <ul>
+                            <li>追求自然质感 → 选择开放漆</li>
+                            <li>追求光滑平整 → 选择封闭漆</li>
+                            <li>需要易于清洁 → 选择封闭漆</li>
+                            <li>展现木材纹理 → 选择开放漆</li>
+                            <li>儿童房家具 → 封闭漆更易清洁</li>
+                        </ul>
+                    </article>
+
+                    <!-- 缺陷与注意事项 -->
+                    <article id="article-defectsAndNotes" class="knowledge-article">
+                        <h3>常见表面缺陷与注意事项</h3>
+                        <h4>常见涂装缺陷</h4>
+
+                        <h4>1. 橘皮现象</h4>
+                        <p>漆膜表面呈现类似橘皮的凹凸不平。原因：涂料粘度过高、喷涂距离不当、温度过低。解决：调整涂料粘度，保持适当喷涂距离。</p>
+
+                        <h4>2. 流挂现象</h4>
+                        <p>漆膜表面出现流淌痕迹。原因：涂料过稀、涂装过厚、温度过低。解决：控制涂料粘度，分多次薄涂。</p>
+
+                        <h4>3. 针孔现象</h4>
+                        <p>漆膜表面出现细小孔洞。原因：涂料搅拌后未静置、涂装过厚、干燥过快。解决：涂料搅拌后静置消泡，控制涂装厚度。</p>
+
+                        <h4>4. 发白现象</h4>
+                        <p>漆膜干燥后呈现白色雾状。原因：环境湿度过高、基材含水率过高。解决：控制施工环境湿度，确保基材干燥。</p>
+
+                        <h4>5. 剥落起皮</h4>
+                        <p>漆膜与基材分离脱落。原因：基材处理不当、含水率过高、底漆面漆不配套。解决：做好基材处理，选择配套产品。</p>
+
+                        <h4>施工注意事项</h4>
+                        <ul>
+                            <li>施工环境温度：15-25℃为宜</li>
+                            <li>施工环境湿度：40-70%为宜</li>
+                            <li>基材含水率：8-12%为宜</li>
+                            <li>保持施工环境清洁无尘</li>
+                            <li>严格按照产品说明配比</li>
+                            <li>每道工序间隔时间要充足</li>
+                            <li>打磨方向顺木纹</li>
+                            <li>涂装方向顺木纹</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ============================================
+         页脚
+         ============================================ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <div class="footer-title">木家具表面涂饰工艺推荐系统 V1.0</div>
+                    <div class="footer-copyright">© 2024 版权所有 | 专业的木家具涂饰工艺选择辅助工具</div>
+                </div>
+                <div class="footer-links">
+                    <a href="#" class="footer-link" onclick="Navigation.goToPage('home'); return false;">首页</a>
+                    <a href="#" class="footer-link" onclick="Navigation.goToPage('knowledge'); return false;">知识库</a>
+                    <a href="#" class="footer-link" onclick="Navigation.goToPage('compare'); return false;">工艺对比</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript 文件引入 -->
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
